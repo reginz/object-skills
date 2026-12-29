@@ -1,0 +1,12 @@
+{
+  "name": "reginz",
+  "description": "Skills for industrial design and 3D printing.",
+  "owner": { "name": "reginz" },
+  "plugins": [
+    {
+      "name": "objects",
+      "source": "./",
+      "description": "Design physical objects, explore variations and check your first print."
+    }
+  ]
+}

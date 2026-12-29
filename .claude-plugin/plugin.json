@@ -1,0 +1,8 @@
+{
+  "name": "objects",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Industrial design skills for taking an idea to an interactive 3D prototype.",
+  "author": { "name": "reginz" },
+  "repository": "https://github.com/reginz/object-skills"
+}

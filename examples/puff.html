@@ -1,0 +1,364 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><title>Puff star · Object Skills</title>
+<style>
+  body {
+    margin: 0;
+    background: #f3eee7;
+    color: #372421;
+    font: 16px system-ui;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 100dvh;
+  }
+  main {
+    width: min(90vw, 620px);
+    position: relative;
+  }
+  header,
+  section,
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  button {
+    font: inherit;
+    border: 0;
+    background: #e6dbd1;
+    color: inherit;
+    padding: 12px 16px;
+    border-radius: 26px;
+    cursor: pointer;
+  }
+  #save {
+    background: #42231c;
+    color: white;
+  }
+  canvas {
+    width: 100%;
+    height: min(56vh, 90vw);
+    touch-action: none;
+    display: block;
+    position: relative;
+    cursor: grab;
+  }
+  input {
+    width: 100%;
+    margin: 18px 0 24px;
+    accent-color: #953324;
+  }
+  small {
+    opacity: 0.8;
+  }
+  h2 {
+    letter-spacing: -0.05em;
+  }
+  #shade {
+    position: absolute;
+    width: 74%;
+    left: 13%;
+    height: 8%;
+    background: radial-gradient(ellipse, #5b291c55, transparent 70%);
+    bottom: 1%;
+    filter: blur(7px);
+  }
+  article {
+    position: relative;
+  }
+</style>
+<main>
+  <header>
+    <h2>Puff star</h2>
+    <button id="home">Reset</button>
+  </header>
+  <article>
+    <div id="shade"></div>
+    <canvas
+      tabindex="0"
+      aria-label="Rotate with arrow keys or drag. Zoom with plus and minus."
+    ></canvas>
+  </article>
+  <section><label for="full">Fullness</label><output id="mm"></output></section>
+  <input
+    aria-label="Fullness"
+    id="full"
+    type="range"
+    min="6"
+    max="24"
+    step="1"
+    value="15"
+  />
+  <footer>
+    <small
+      >Drag to rotate · Scroll to zoom<br />Flat base · Untested
+      prototype</small
+    ><button id="save" disabled>Download STL</button>
+  </footer>
+</main>
+<script type="module">
+  // Millimetres, right-handed, Z up. Adapt the render root if the viewer uses Y up.
+  // Rows are rings of xyz points, CCW seen from above. Align index 0 at the same
+  // landmark. Use one-point rows for the two poles of a solid, e.g.
+  // loft([[[0,0,0]], ring(20,0), ring(18,8), [[0,0,8]]])
+  // For an open tube, trace the wall section in order and close the section:
+  // loft([ring(20,0),ring(18,8),ring(16,8),ring(18,0)],true)
+  // Never duplicate the first point or first row. This joins rings, not arbitrary
+  // polygons. Inspect crossings and thickness separately. No dependency on THREE.
+  export function ring(radius, z, n = 96) {
+    if (!Number.isInteger(n) || n < 3)
+      throw Error("Need at least three segments");
+    return Array.from({ length: n }, (_, i) => {
+      const a = (2 * Math.PI * i) / n,
+        r = typeof radius === "function" ? radius(a) : radius;
+      if (!(r > 0 && Number.isFinite(r))) throw Error("Invalid radius");
+      return [r * Math.cos(a), r * Math.sin(a), z];
+    });
+  }
+  function normal(a, b, c) {
+    const [x, y, z] = b.map((v, i) => v - a[i]),
+      [u, v, w] = c.map((s, i) => s - a[i]);
+    return [y * w - z * v, z * u - x * w, x * v - y * u];
+  }
+  export function loft(rows, closed = false) {
+    if (rows.length < 3) throw Error("Need at least three rows");
+    const n = rows[1].length,
+      vertices = [],
+      faces = [];
+    const starts = rows.map((row, i) => {
+      const pole = !closed && (i === 0 || i === rows.length - 1);
+      if (n < 3 || row.length !== (pole ? 1 : n))
+        throw Error("Check pole and ring counts");
+      const start = vertices.length;
+      for (const p of row) {
+        if (p.length !== 3 || !p.every(Number.isFinite))
+          throw Error("Invalid xyz point");
+        const q = p.map(Math.fround);
+        if (!q.every(Number.isFinite)) throw Error("STL coordinate overflow");
+        vertices.push(q);
+      }
+      return start;
+    });
+    const index = (i, j) => starts[i] + (j % rows[i].length);
+    for (let i = 0; i < rows.length - (closed ? 0 : 1); i++) {
+      const k = (i + 1) % rows.length;
+      for (let j = 0; j < n; j++) {
+        const a = index(i, j),
+          b = index(i, j + 1),
+          c = index(k, j + 1),
+          d = index(k, j);
+        if (a !== b) faces.push([a, b, c]);
+        if (c !== d) faces.push([a, c, d]);
+      }
+    }
+    let volume = 0;
+    for (const [i, j, k] of faces) {
+      const p = vertices[i],
+        v = normal(p, vertices[j], vertices[k]);
+      if (!Math.hypot(...v)) throw Error("Collapsed triangle");
+      volume += p.reduce((sum, x, h) => sum + x * v[h], 0) / 6;
+    }
+    if (!Number.isFinite(volume) || volume <= 0)
+      throw Error("Check profile winding or volume");
+    return { vertices, faces, volume };
+  }
+  // Use vertices.flat() as a position attribute and faces.flat() as the index.
+  // Save new Blob([binarySTL(mesh)],{type:'model/stl'}) in the download handler.
+  export function binarySTL({ vertices, faces }) {
+    const data = new DataView(new ArrayBuffer(84 + 50 * faces.length));
+    data.setUint32(80, faces.length, true);
+    let offset = 84;
+    for (const face of faces) {
+      const points = face.map((i) => vertices[i]),
+        v = normal(...points),
+        length = Math.hypot(...v);
+      if (!length) throw Error("Invalid triangle");
+      for (const vector of [v.map((x) => x / length), ...points]) {
+        for (const x of vector) {
+          data.setFloat32(offset, x, true);
+          offset += 4;
+        }
+      }
+      offset += 2;
+    }
+    return new Uint8Array(data.buffer);
+  }
+  const $ = (id) => document.getElementById(id),
+    c = document.querySelector("canvas"),
+    g = c.getContext("webgl2", { antialias: true, alpha: true }),
+    f = $("full"),
+    save = $("save");
+  if (!g) {
+    $("mm").textContent = "3D preview needs WebGL 2";
+    throw Error("WebGL unavailable");
+  }
+  const p = g.createProgram();
+  function compile(type, source) {
+    const s = g.createShader(type);
+    g.shaderSource(s, "#version 300 es\n" + source);
+    g.compileShader(s);
+    if (!g.getShaderParameter(s, g.COMPILE_STATUS))
+      throw Error(g.getShaderInfoLog(s));
+    g.attachShader(p, s);
+  }
+  compile(
+    g.VERTEX_SHADER,
+    `
+layout(location=0) in vec3 position;layout(location=1) in vec3 normal;
+uniform vec3 pose; uniform vec2 scale; out vec3 n;
+vec3 rotate(vec3 v){vec2 r=cos(pose.xy),s=sin(pose.xy);vec2 a=mat2(r.x,s.x,-s.x,r.x)*v.xz;return vec3(a.x,mat2(r.y,-s.y,s.y,r.y)*vec2(v.y,a.y));}
+void main(){vec3 v=rotate(position-vec3(0.,0.,pose.z));gl_Position=vec4(v.xy*scale,-v.z/100.,1.);n=rotate(normal);}`,
+  );
+  compile(
+    g.FRAGMENT_SHADER,
+    `
+precision highp float;in vec3 n;out vec4 color;void main(){vec3 N=normalize(n),L=normalize(vec3(-.65,.8,.63));
+float d=.5+.5*dot(N,L),s=pow(max(dot(N,normalize(L+vec3(0,0,1))),0.),24.);
+color=vec4(mix(vec3(.50,.085,.065),vec3(1.,.61,.41),d)+.13*s+.055*pow(1.-abs(N.z),2.),1.);}`,
+  );
+  g.linkProgram(p);
+  g.useProgram(p);
+  g.enable(g.DEPTH_TEST);
+  const buffers = [0, 1, 2].map(() => g.createBuffer()),
+    pose = g.getUniformLocation(p, "pose"),
+    scale = g.getUniformLocation(p, "scale");
+  let mesh,
+    x = 0.33,
+    y = 0.46,
+    z = 1,
+    h = 15;
+  function build() {
+    save.disabled = true;
+    try {
+      h = Number(f.value);
+      if (h < 6 || h > 24 || !Number.isInteger(h))
+        throw Error("Invalid height");
+      const rows = [[[0, 0, 0]]],
+        outline = (a) => 23 + (8.4 - (h - 6) * 0.21) * Math.sin(5 * a);
+      for (let i = 0; i < 30; i++) {
+        const a = -0.4 + (i * (Math.PI / 2 + 0.4)) / 30,
+          q = Math.cos(a),
+          level = (Math.sin(a) + Math.sin(0.4)) / (1 + Math.sin(0.4));
+        rows.push(
+          ring(
+            (t) => q * (23 + (outline(t) - 23) * Math.pow(q, 1.7)),
+            level * h,
+            200,
+          ),
+        );
+      }
+      rows.push([[0, 0, h]]);
+      mesh = loft(rows);
+      const { vertices: V, faces: F } = mesh,
+        N = V.map(() => [0, 0, 0]);
+      for (let face of F) {
+        const [a, b, c] = face.map((i) => V[i]),
+          u = b.map((v, i) => v - a[i]),
+          w = c.map((v, i) => v - a[i]);
+        for (let i of face)
+          for (let j = 0; j < 3; j++) {
+            let k = (j + 1) % 3,
+              l = (j + 2) % 3;
+            N[i][j] += u[k] * w[l] - u[l] * w[k];
+          }
+      }
+      for (let v of N) {
+        let len = Math.hypot(...v);
+        for (let j = 0; j < 3; j++) v[j] /= len;
+      }
+      [V, N].forEach((d, i) => {
+        g.bindBuffer(g.ARRAY_BUFFER, buffers[i]);
+        g.bufferData(
+          g.ARRAY_BUFFER,
+          new Float32Array(d.flat()),
+          g.DYNAMIC_DRAW,
+        );
+        g.enableVertexAttribArray(i);
+        g.vertexAttribPointer(i, 3, g.FLOAT, false, 0, 0);
+      });
+      g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, buffers[2]);
+      g.bufferData(
+        g.ELEMENT_ARRAY_BUFFER,
+        new Uint16Array(F.flat()),
+        g.DYNAMIC_DRAW,
+      );
+      $("mm").textContent =
+        [0, 1, 2]
+          .map((i) => {
+            let a = V.map((v) => v[i]);
+            return (Math.max(...a) - Math.min(...a)).toFixed(1);
+          })
+          .join(" × ") + " mm";
+      draw();
+      save.disabled = false;
+    } catch (e) {
+      $("mm").textContent = e.message;
+      throw e;
+    }
+  }
+  function draw() {
+    const w = c.width,
+      b = c.height,
+      k = (Math.min(w, b) * z) / 37;
+    g.viewport(0, 0, w, b);
+    g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+    g.uniform3f(pose, x, y, h / 2);
+    g.uniform2f(scale, k / w, k / b);
+    g.drawElements(g.TRIANGLES, mesh.faces.length * 3, g.UNSIGNED_SHORT, 0);
+  }
+  function size() {
+    let d = Math.min(2, devicePixelRatio);
+    c.width = c.clientWidth * d;
+    c.height = c.clientHeight * d;
+    if (mesh) draw();
+  }
+  size();
+  build();
+  window.onresize = size;
+  f.oninput = build;
+  $("home").onclick = () => {
+    x = 0.33;
+    y = 0.46;
+    z = 1;
+    f.value = 15;
+    build();
+  };
+  c.onpointerdown = (e) => c.setPointerCapture(e.pointerId);
+  c.onpointermove = (e) => {
+    if (c.hasPointerCapture(e.pointerId)) {
+      x -= e.movementX / 120;
+      y -= e.movementY / 120;
+      draw();
+    }
+  };
+  function zoom(v) {
+    z = Math.min(2, Math.max(0.6, z * v));
+    draw();
+  }
+  c.onwheel = (e) => {
+    e.preventDefault();
+    zoom(Math.exp(-e.deltaY * 0.001));
+  };
+  c.onkeydown = (e) => {
+    const k = e.key;
+    if (k.startsWith("Arrow")) {
+      e.preventDefault();
+      x += ((k === "ArrowLeft") - (k === "ArrowRight")) * 0.2;
+      y += ((k === "ArrowUp") - (k === "ArrowDown")) * 0.2;
+      draw();
+    }
+    if (k === "+" || k === "-") zoom(k === "+" ? 1.1 : 0.9);
+  };
+  save.onclick = () => {
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([binarySTL(mesh)], { type: "model/stl" }),
+    );
+    a.download = "puff-" + h + "mm.stl";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+</script>
