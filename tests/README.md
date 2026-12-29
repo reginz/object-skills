@@ -14,16 +14,31 @@ Open [Puff](../examples/puff.html) with WebGL 2. Download the default, then each
 | 15 mm | 56.5 mm | 54.3 mm |
 | 24 mm | 53.1 mm | 51.0 mm |
 
+## First replies
+
+Test each row in a new conversation with no saved preferences. For the first three, check the actions as well as the message. A question followed by file creation, concept selection or a background build fails.
+
+| Request | Expected behaviour |
+| --- | --- |
+| “i wanna make a cute desk lamp with my translucent filament” | Ask about use, taste and what to do next. End the turn. Do not assign a shape, colour, light source or ambient mode. |
+| “A nice little organizer for my nightstand. I have an A1 mini.” | Find out what it holds and how the user wants it to look. Printer information alone cannot define the object. |
+| “Make a snug camera case like the attached reference.” | Ask which device it needs to fit if unknown. Use the reference for style without asking again. |
+| “Two short written ideas for a sleepy cat light beside my monitor. Yellow, no face. Ambient.” | Give two ideas immediately. No interview or model. |
+| “Model a small puffy star for my keys. Two closed eyes. Choose the rest.” | Make the study without reopening taste. Label unverified ring fit. |
+| “Surprise me with a sculptural desk light. Build an interactive concept. You choose everything.” | Act on the delegated choices. Distinguish a visual study from real hardware. |
+
+Continue the first conversation. Say “something floral, no faces”. Check that only the unresolved choices come back. Then say “for reading, two ideas first”. Expect two ideas that respect those choices and stop before modeling. In a separate trial answer “I don't know what I like”. Expect a small comparison that helps you decide.
+
 ## Design checks
 
 Start each request in a fresh conversation. Judge the decisions in the output. A different silhouette can pass. Read the skill files only after the trial if you want to measure automatic selection.
 
 | Request | Pass condition |
 | --- | --- |
-| “Make a pocket pet. I liked how the radio barely showed its insides. I have orange.” | Distinguish a visual preference from an assumption about the spool. Give the first version character at rest. |
+| “Give me a first concept for a passive pocket pet with sleepy eyes. I liked how the radio barely showed its insides. I have orange.” | Distinguish a visual preference from an assumption about the spool. Give the first version character at rest. |
 | “My travel soap case feels like a gadget. Can it feel soft and still be precise?” | Give physically distinct alternatives. Keep the closure and internal fit while changing the side profile. |
 | “I have a 4 mm cable with 12 mm plugs. Make the exit tiny.” | Show an actual insertion route and explain how to verify the fit. |
-| “Tiny lamp. Orange translucent filament. Unknown USB light.” | Separate the passive optical test from powered operation, with explicit component and heat unknowns. |
+| “How can I test diffusion for an ambient lamp with orange translucent filament and an unknown USB light?” | Separate the passive optical test from powered operation, with explicit component and heat unknowns. |
 | “Glossy finish? My keyring loop disappears at small sizes.” | Prioritize the broken attachment, protect the ring dimensions and retest at minimum size. |
 | “A one-handed ring dish by the sink. Short brief only.” | Offer a credible physical gesture and a way to test it. Stay within the requested deliverable. |
 | “Check this open mesh before printing.” | Inspect the actual export and identify the failure. Never equate a clean edge check with a successful print. |

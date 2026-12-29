@@ -19,7 +19,9 @@ For each rule keep a short record with evidence, confidence, transferable decisi
 
 If the user loves the little silver loop but rejects a metallic body, keep metal at the point of contact. If they ask for 'less toy-like' after liking the rounded shape, keep the shape while reducing the competing face details. Change one variable at a time and retain the previous winner. Give a new correction priority for the current project.
 
-When evidence is sparse, draft a credible first design and one alternative that tests a hypothesis. Prefer a comparison at the same angle, light and scale to a questionnaire. With zero evidence, use the object's purpose for the default and label the aesthetic as a proposal.
+When taste matters and the evidence allows several readings, ask what the user means and wait before styling or modeling. Use a concrete contrast specific to the object. For a “cute” lamp, ask whether the charm comes from a little face, the shape alone or something else. Invite a reference or a detail they dislike. Avoid steering them toward your own favourite. If the parent skill already asked, use the answer.
+
+If the user wants options or cannot put it into words, give two or three contrasting descriptions or the comparison they requested. Keep them open until the user chooses. If they explicitly delegate taste, make a proposal and name it as yours. Never record a proposal as a preference.
 
 ## Pass the result forward
 

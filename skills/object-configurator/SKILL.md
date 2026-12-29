@@ -5,7 +5,9 @@ description: "Build or improve an interactive, parametric 3D prototype for a rea
 
 # Interactive 3D studies
 
-Build the working experience in the requested environment. Start directly on the best assembled view. Derive the interface from this object's unanswered question. Leave out a feature unless it helps someone choose, understand, test or make the object.
+Before writing code, check what the user wants to explore and what is already settled. An open-ended wish to make an object does not by itself request a configurator. If the purpose, visual direction or desired output remains consequentially ambiguous, ask only about the missing choices and stop until the user replies. Use the answers already gathered by Object Studio. If the user wants a visual comparison to discover their taste, build that comparison without treating any option as approved. Respect decisions explicitly delegated to you.
+
+Once a model is in scope and its direction is clear, build it in the requested environment. Open on the best assembled view. Derive the interface from this object's unanswered question. Leave out a feature unless it helps someone choose, understand, test or make the object.
 
 ## Compose the first ten seconds
 

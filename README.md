@@ -18,6 +18,18 @@ I wanted to be able to say “let's make a desk lamp with my translucent filamen
 
 Object Studio picks the skills that matter for the object you're making. Each one also works on its own.
 
+## Start with a conversation
+
+> i want to make a cute desk lamp with my translucent filament
+
+What would you like the lamp to light up? What does “cute” mean to you? Would you like to see a few ideas first or go straight to a 3D model?
+
+That's the first turn. The model waits for your reply. A photo, a few words or “you choose” are all useful answers. If you've already given enough direction for the next step, it can get started right away.
+
+> for reading. something floral, no faces. show me two ideas first.
+
+Now you can compare how two shapes direct the light onto a page before investing in a model.
+
 ## Install
 
 Pick one route.
@@ -39,12 +51,23 @@ Try a normal request, or invoke the plugin directly with `/objects:object-studio
 
 **Single upload** — for Claude users with custom skill uploads, download the [repository](https://github.com/reginz/object-skills/archive/refs/heads/main.zip), extract it and run `python3 tools/bundle.py` from the project root. Upload the generated `dist/object-studio.zip`. This gives you one entry point with the other 13 modules inside. The repository ZIP itself is a collection.
 
+### Updating
+
+For an existing Claude Code plugin install, run these in your terminal, then start a fresh conversation.
+
+```sh
+claude plugin marketplace update reginz
+claude plugin update objects@reginz
+```
+
+For a single upload, rebuild the ZIP from the latest copy and replace the earlier upload. For the Skills CLI, rerun the install command for this collection.
+
 ## Try it
 
 | Say this | What to look for |
 | --- | --- |
-| “Make a sleepy little pet for my keys.” | A face that works at rest, a sculpted side profile and space to thread a real ring. |
-| “Make me a little desk lamp with translucent filament.” | Compare daylight and evening, check the sightline, then test a curved piece of the shade. |
+| “Make a 3D study of a sleepy star for my keys, with two little eyes. You choose the rest.” | A face that works at rest, a sculpted side profile and space to thread a real ring. |
+| “Model an ambient desk lamp shaped like a folded leaf. Use translucent filament.” | Compare daylight and evening, check the sightline, then test a curved piece of the shade. |
 | “Keep the lid. Make the case feel less like a gadget.” | The closure stays put while the mass and highlights change. |
 | “Can I print this yet?” | A check of the actual exported parts, with the untested assumptions called out. |
 

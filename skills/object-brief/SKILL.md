@@ -5,11 +5,13 @@ description: "Frame a physical product idea or 3D print from a short request. Us
 
 # Design brief
 
-Find the smallest object that proves the user's idea. Make decisions on their behalf where they can be reversed cheaply.
+First read the user's words and any confirmed project decisions. Separate what they want the object to do, what they like and what they want from this exchange. If several substantially different briefs fit and a choice matters now, ask one to three short questions in everyday language and end the turn. Do not write a speculative brief or start a build while waiting. Reuse answers across skills. A request for options authorizes exploration, not picking a winner for the user.
+
+Keep decisions the user explicitly delegates. Where they are unsure, give small contrasts they can react to, then wait. Once the intent is clear, find the smallest object that proves it. Only fill in minor reversible details.
 
 ## Read the verbs
 
-Reconstruct one moment in the object's life. Who picks it up, from where, what must happen, what might go wrong, and where does it rest? If someone asks for a cute keychain, start with the view when it hangs against a bag. If they ask for a desk lamp, distinguish light to work by from light to keep you company. Use context to choose a provisional direction and make it easy to correct.
+Reconstruct one moment in the object's life. Who picks it up, from where, what must happen, what might go wrong, and where does it rest? If someone asks for a cute keychain, start with the view when it hangs against a bag. If they ask for a desk lamp, distinguish light to work by from light to keep you company. If that distinction is unresolved, ask what they want to see when they switch it on.
 
 Identify two promises. One is observable in use. The other is emotional, translated into a visible decision. “Feels friendly” might mean a slight forward tilt toward the seated viewer. “Disappears on my desk” might mean the cables leave below the sightline. Include one thing to omit.
 
@@ -17,7 +19,7 @@ Identify two promises. One is observable in use. The other is emotional, transla
 
 - Lock explicit requirements, measurements, approved features and hard interfaces. Trace each to a user statement, drawing, source or measurement. Do not promote an example, a model guess or an earlier assistant suggestion to a fact.
 - Use available project context for tools and stock. A reference photo establishes proportions only when scale is known. Label guesses in the relevant parameter or part.
-- Pick a reversible opening size from a human interaction or adjacent object. Give actual provisional numbers when building. Keep units consistent. Ask one focused question only when the answer changes the whole object or prevents a consequential mistake. Continue all independent work.
+- Pick a reversible opening size from a human interaction or adjacent object. Give actual provisional numbers when building. Keep units consistent. If a required fit is unknown, ask for the missing measurement at the point it matters. Mark exploratory dimensions as provisional.
 - Make a separate future list. Promote a feature into the first build only if removing it would invalidate the test. Never remove an explicit requirement to simplify the build.
 
 ## Choose what to learn
