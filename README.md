@@ -30,6 +30,16 @@ That's the first turn. The model waits for your reply. A photo, a few words or â
 
 Now you can compare how two shapes direct the light onto a page before investing in a model.
 
+## From an idea to a playground
+
+> Ambient glow. Soft and sculptural, no face. Let me play with it in 3D.
+
+Try a squat shade and a tall one from the same angle. Pick a colour for just the foot. Turn off the light, then switch to daylight. Lift the shade to see how the pieces meet. When you put it back, the lamp should still have the foot you chose.
+
+Try a bag charm next. The workspace stays familiar while the choices change. Compare the thickness from the side, swap the eyes, then check how the ring threads through the top.
+
+The [worked examples](skills/object-configurator/references/playgrounds.md) show how much detail the agent should supply from a short answer. The shapes and colours are examples. Bring a reference, keep an existing design or ask the agent to propose something.
+
 ## Install
 
 Pick one route.
@@ -96,6 +106,7 @@ If you only want ideas, say so. If you know your printer, material or hardware d
 
 The skills are instructions an agent reads as needed. Creating an interactive study requires a host that can write and run code. The exact design and controls vary by request.
 
+- [playground.mjs](skills/object-configurator/assets/playground.mjs) provides a responsive browser workspace with editable presets, part swatches, orbit, zoom and reversible view changes. Bring your own renderer and geometry. A small integration example is at the top of the file.
 - [loft.mjs](skills/object-configurator/assets/loft.mjs) builds indexed geometry from rings and exports binary STL without dependencies.
 - [check_stl.py](skills/object-preflight/scripts/check_stl.py) checks ASCII and binary STL files using the Python standard library. Run `python3 skills/object-preflight/scripts/check_stl.py part.stl`.
 - [Checks and example prompts](tests/README.md) cover the geometry, packaging and design decisions.

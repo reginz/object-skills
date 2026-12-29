@@ -9,7 +9,7 @@ Look for repeated decisions across objects. Keep the user's taste, this project'
 
 ## Extract evidence
 
-Start with the strongest signal in this order: explicit correction, choice between alternatives, specific praise, repeated visible pattern, isolated reference. Record which part of a reference earned the praise. Success of a whole playground gives weak evidence for any particular colour.
+Start with the strongest signal in this order: explicit correction, choice between alternatives, specific praise, repeated visible pattern, isolated reference. Record which part of a reference earned the praise. Read a playground reference twice. Hide the controls mentally and identify the product's form, materials and behavior. Then imagine a different product in the same workspace. Identify how the view is framed, how comparisons work and what remains visible as parts move. Carry forward the layer the user approved. “Use the same playground for my case” can settle the interface while leaving the case's aesthetic open. Success of a whole playground gives weak evidence for any particular colour.
 
 For each useful pair compare silhouette in solid grey, where volume swells, scale against the hand, number of visible seams, finish in grazing light, visibility of the insides, accent placement and how the object asks to be used. Ignore styling caused by the photograph. If access fails say what you could actually inspect.
 

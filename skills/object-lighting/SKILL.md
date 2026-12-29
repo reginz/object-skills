@@ -27,6 +27,8 @@ For a rough cone with full angle a and distance d to a parallel plane, compare f
 
 Use actual module positions, illuminated inner surfaces, contact shadows and light falling onto a reference plane. Keep the camera, exposure and white balance steady during comparisons. Fade output without changing shell geometry or losing the colour of the unlit material. Show only real controls as operable on the physical object. Label speculative dimming, colour temperatures and glow as preview choices. A tinted screen is no evidence of emitted colour or output.
 
+For a lamp playground separate the room, the source and the material. At fixed exposure switch off the source. The pool and internal glow should disappear together while the shade stays readable. With power restored, compare two tones and brightness if relevant. Replace just the shade tint. Its transmitted colour should affect nearby spill while an opaque base retains its own finish. Check that changing the room alone leaves the selected light intact. Hide the shell to check the position of the emitter and the cable route. Avoid a uniform glowing material or a screen-space halo that stays put as the object moves.
+
 ## Make the decisive comparison cheaply
 
 Test a curved sector with the real source at two plausible separations, then compare wall paths at the better separation. Include a mount rib. Observe dots, stripes, unwanted spill and colour against a white card at the normal viewing position. For task lighting measure the target plane separately. Record settings and keep one variable moving.

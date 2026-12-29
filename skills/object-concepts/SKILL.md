@@ -19,7 +19,7 @@ Work through three lenses, then keep only the genuinely different answers.
 - **Change the action.** Change how a hand or the environment moves the object. A light that rests on either of two flat faces could aim toward a notebook or wall without a hinge.
 - **Change what is revealed.** Let use unlock a second reading. For example a quiet shade might reveal a single leaf-like rib in shadow when lit.
 
-For a fixed character explore how it perches, hangs or curls within the chosen outline. Keep the number of points, expression and attachment if approved. If the user asks for one object within a clear brief, do the comparison privately and develop the strongest answer. If they want options, give enough detail to compare and let them choose before implementation.
+For a fixed character explore how it perches, hangs or curls within the chosen outline. Keep the number of points, expression and attachment if approved. For a single fixed design, do the comparison privately and develop the strongest answer. For an exploratory 3D playground give one opening design the most care, then make the nearest serious alternatives selectable. Vary proportion within an approved family. For example, change where a shade carries its weight and how much foot it reveals. A slider that adds a lobe to a single predetermined ornament leaves the bigger question unanswered. Preserve an intentional modular system if that is what the user chose. If they want options, give enough detail to compare and let them choose before implementation.
 
 ## Reject weak variations
 

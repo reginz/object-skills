@@ -7,7 +7,7 @@ description: "Frame a physical product idea or 3D print from a short request. Us
 
 First read the user's words and any confirmed project decisions. Separate what they want the object to do, what they like and what they want from this exchange. If several substantially different briefs fit and a choice matters now, ask one to three short questions in everyday language and end the turn. Do not write a speculative brief or start a build while waiting. Reuse answers across skills. A request for options authorizes exploration, not picking a winner for the user.
 
-Keep decisions the user explicitly delegates. Where they are unsure, give small contrasts they can react to, then wait. Once the intent is clear, find the smallest object that proves it. Only fill in minor reversible details.
+Keep decisions the user explicitly delegates. Where they are unsure, give small contrasts they can react to, then wait. Once the intent is clear, decide what the first physical prototype must prove. An exploratory playground can compare a family of designs before anyone commits to printing one. Keep its useful alternatives even if the physical test will be small.
 
 ## Read the verbs
 
@@ -20,7 +20,7 @@ Identify two promises. One is observable in use. The other is emotional, transla
 - Lock explicit requirements, measurements, approved features and hard interfaces. Trace each to a user statement, drawing, source or measurement. Do not promote an example, a model guess or an earlier assistant suggestion to a fact.
 - Use available project context for tools and stock. A reference photo establishes proportions only when scale is known. Label guesses in the relevant parameter or part.
 - Pick a reversible opening size from a human interaction or adjacent object. Give actual provisional numbers when building. Keep units consistent. If a required fit is unknown, ask for the missing measurement at the point it matters. Mark exploratory dimensions as provisional.
-- Make a separate future list. Promote a feature into the first build only if removing it would invalidate the test. Never remove an explicit requirement to simplify the build.
+- Separate the physical build from the experience of designing it. Defer optional hardware. For an interactive study specify the opening frame, the choices a person can compare and one behavior unique to the object. Keep the user’s requested depth.
 
 ## Choose what to learn
 

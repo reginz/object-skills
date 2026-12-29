@@ -13,7 +13,7 @@ Start with what the object was supposed to do and name the decision the user fac
 2. **Encounter.** Set it in its real pose. Hang the keychain, sit at the desk, put the cable behind the box. Describe what the hand does, where the eye is, what blocks access and what gets caught, scratched or tipped.
 3. **Coherence.** Track one highlight over the surface and one line around the seam. Check where the form loses tension, where dark internals compete with the intended focus, and whether changing material only disguises a geometry problem.
 4. **Construction.** Walk the shortest path to a failed build. Check part removal, tool approach, thin features and one bad parameter combination. Escalate specific uncertainties about loads, heat or electrical integration. Hand actual files to object-preflight.
-5. **Exploration.** If interactive, change the most important control, then another and go back. Check whether a choice was silently lost. Compare downloaded dimensions with the model. Ignore this step for purely physical critique.
+5. **Exploration.** For an interactive study review the product, workspace and interaction separately. Hide the controls. Does the object have a recognizable silhouette, a convincing material and a reason for its details? Restore the controls. Can someone find a substantially different direction without learning the sliders? Try changing a single finish, switching shape, inspecting inside and returning. Check for lost edits, camera jumps and clipping. Compare downloaded dimensions with the model when exports exist. A polished interface cannot compensate for an unresolved form. Skip this step for purely physical critique.
 
 ## Give an edit that can be disproved
 
