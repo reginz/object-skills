@@ -1,0 +1,89 @@
+# Object Skills
+
+Updated 2026-12-31 · Experiment 002 · Defining the first test
+
+## Pick up here
+
+**Can someone get genuinely different ideas from a single sentence?** Start with `object-explore-concepts` directly. The maker's latest decision was that even a very good discovery brief must remain optional. Someone who already knows what to design should be able to start exploring immediately.
+
+**Next conversation** — Use “I want to make a cute desk lamp” to decide what a good first response looks like. Would one clarifying question change the ideas enough to justify waiting? Would seeing contrasting directions help the maker answer? Agree on the first exchange and a way to judge it before writing the skill.
+
+**Proposed success signal** — The maker can point to a difference that matters and say what to take further. A follow-up combines what they liked, preserves what they ruled out and adds something new. Compare the same request with and without the skill in fresh chats. No results yet.
+
+| Work | State | Evidence or next decision |
+| --- | --- | --- |
+| 001 · Discover intent | V4 approved as a standalone baseline | [Tested files](https://github.com/reginz/object-skills/tree/feb555c11286790b11cf27dc766943102ef7845b/experiments/001/object-discover-intent) · [What changed](#experiment-001--discover-intent) |
+| 002 · Explore concepts | Proposed, no implementation | [Entry cases and open questions](#experiment-002--explore-concepts) |
+| [Object Studio](skills/object-studio/SKILL.md) | Existing bundle unchanged | Integration and future routing remain open |
+
+## Decisions to carry forward
+
+| Decision | Why it matters in the next session |
+| --- | --- |
+| Every skill works alone and gains depth from supplied context. | A brief saves questions. Requiring one blocks people who already know what they want. |
+| Discovery and ideation have different jobs. | With “this room feels wrong, maybe a lamp,” the lamp may be a guess. With “explore lamps,” honor the chosen task. |
+| The maker participates in manual testing. | A transcript can show what was asked. Only the maker can report which question revealed something or felt like work. |
+| Preserve V4 and keep experiments separate from Studio. | A stable comparison lets us tell whether a change actually helps. |
+
+## Experiment 002 · Explore concepts
+
+**Working name** — `object-explore-concepts`. No implementation or output format has been approved.
+
+**Proposed first test** — Can the agent open up meaningfully different solutions from a short request while respecting what the person has already decided? Start with one case and repeat it before expanding coverage.
+
+| Entry | What to look for |
+| --- | --- |
+| “I want to make a cute desk lamp.” | Offer creative momentum. Ask only if the answer would change the directions. Avoid an arbitrary finished lamp or a discovery questionnaire. |
+| A translucent, 3D-printed lamp inspired by bioluminescent sea creatures | Preserve those commitments. Explore different ways light, form or interaction could create the desired experience. |
+| A previous Design Brief | Use its insight and tension to generate stronger alternatives. Avoid repeating the interview. |
+
+Try a revision that combines a quality from one idea with a rejection from another. Check whether the next round retains both. Changing where a camera clips may be shallow if the open question is how help begins. Form variations can be exactly right when the behavior is settled.
+
+**Still open** — Conversation or visuals first, when to sketch, how many directions to show, how to converge, whether to end with a Concept Brief, and whether any later design stage needs its own skill. Do not turn proposals into requirements.
+
+## What we are building
+
+Help someone turn an ordinary idea into a thoughtful physical object, a useful interactive study and, when appropriate, a prototype they can make. Each real object should teach us a design decision we can reuse. Make that judgment accessible to designers, engineers and first-time makers.
+
+The inspiration from Emil Kowalski is the practice of explaining how to make a decision, why it matters and how to see the difference in finished work. Teach a process. Keep personal taste, particular forms and favorite materials out of the defaults. Beauty, play, attachment and curiosity are valid reasons to make something.
+
+### Why Nova matters
+
+One carefully written prompt produced an interactive keychain study with control over form, expression, material appearance and assembly views. The maker printed a first enclosure. Three earlier iterations of the broader library did not reliably reproduce the quality of that experience. Those iterations are separate from the four discovery versions below.
+
+Learn which decisions the prompt supplied and which an agent can infer, propose or ask about. A successful result need not resemble Nova or have the same controls. The available build report describes fit conflicts, assumed components and draft exports. Only the first enclosure print is confirmed. Full assembly, electronics fit and manufacturing readiness remain unverified. Retrieve the original prompt before attributing a decision to its wording.
+
+## Experiment 001 · Discover intent
+
+**Job** — Help someone who senses an opportunity understand what is worth designing. A proposed object may be a guess or a commitment. Find out which.
+
+| Version | What we learned |
+| --- | --- |
+| V1 | The interview uncovered something the tester had missed. Some questions were hard to parse. The closing analysis left the designer unsure what to make. |
+| V2 | A generic next action could turn into personal homework. The user wanted a decision about the project. |
+| V3 | A concrete assignment helped, but it could settle construction before the evidence warranted it. |
+| V4 | The maker approved the manual trial. Preserve the interview, the recommendation and the first design experiment together. |
+
+Ask one short, neutral question per turn. Follow the answer, look for concrete moments and useful exceptions, and hold solutions until the interview ends. Confirm the interpretation. Then exercise design judgment. The brief covers design intent, the insight, what the design must achieve, the design tension, a recommended direction and a first design experiment. A fresh collaborator should know what to make, what to leave rough and how to judge the result.
+
+**Regression case** — In the companion trial, asking why pointing and asking worked in one situation but not another revealed that sometimes the person cannot form a question yet. The design needs to offer help while the person controls when it starts. The approved brief proposed comparing continuous observation after an invitation with a single look. This was a proposed study, not a tested device. A separate assistant trial drifted into comparing camera positions. Check whether the proposed experiment actually resolves the central uncertainty about useful intervention.
+
+**Source files** — [Interview and brief](experiments/001/object-discover-intent/SKILL.md) · [Design principles](experiments/001/object-discover-intent/principles.md). Revisit V4 if a failure recurs in fresh trials. Keep the approved snapshot available for comparison.
+
+## How to learn from each experiment
+
+- Choose one behavior and agree on success before rewriting. Give the maker the skill and a minimal prompt for manual trials in fresh chats across agents. Keep hidden project context and expected answers out. Do not automate the design evaluation.
+- Compare the same short request with and without the relevant skill. Keep the handcrafted Nova prompt as a separate reference when available. Inspect the actual exchange, visuals, interactions and files. Record user effort and what surprised the maker.
+- Assess only relevant dimensions. Across the library these include concept strength, visual character, meaningful variation, 3D interaction, mechanical plausibility, export integrity and user effort. Mark untested dimensions explicitly. Separate renders, simulations, file checks, printed parts and working assemblies.
+- Locate the failure in the brief, reasoning, taste selection, geometry, renderer, interaction or routing. Change one thing, repeat the case and check for regressions. Use Nova, a lamp and a bedside jewelry box as familiar cases. Reserve an unfamiliar object for a holdout. Keep changes that generalize. One approved trial establishes a baseline.
+- Public examples should be beautiful, runnable and honest about physical testing. Show how to try one skill and when Studio helps. Keep private transcripts, recordings and identifying details out of the repository.
+
+## Evidence still missing
+
+The original Nova prompt paired with its actual playground, controlled cross-agent comparisons and an unfamiliar holdout would strengthen the evidence. Retrieve those when the relevant comparison starts. None is required to discuss Experiment 002.
+
+## Recent changes
+
+- **2026-12-31 · Context** — Moved the live project record here. [AGENTS.md](AGENTS.md) tells contributors how to maintain it. Git tracks previous versions.
+- **2026-12-31 · 002** — The maker corrected the assumption that ideation starts from a formal brief. Added a short standalone request as the first case.
+- **2026-12-31 · 001** — The maker approved the companion trial. Preserved [V4](https://github.com/reginz/object-skills/commit/feb555c11286790b11cf27dc766943102ef7845b) independently of the existing library.
