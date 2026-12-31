@@ -40,6 +40,17 @@ Updated 2026-12-31 · Experiment 002 · Defining the first test
 
 Try a revision that combines a quality from one idea with a rejection from another. Check whether the next round retains both. Changing where a camera clips may be shallow if the open question is how help begins. Form variations can be exactly right when the behavior is settled.
 
+### Research note · 2026-12-31 · Proposed for testing
+
+The [existing concepts skill](skills/object-concepts/SKILL.md) checks silhouette and action. Both can miss the effect on the surroundings. Two lamps can look different and light a desk identically. Two similar lamps can change the room in different ways.
+
+- [Grcic on Mayday](https://professional.flos.com/en-US/us/stories/stories-mayday-anniversary/) drew possible placements and borrowed from mechanics’ lights. Sketch the object in use and look outside its category for a useful behavior.
+- [Barber and Osgerby on Bellhop](https://flos.com/en/us/bellhop-glass.html) explain how changing where light bounces or glows changes the area that feels illuminated. [OXO on Good Grips](https://www.oxo.com/blog/behind-the-scenes/behind-design-oxos-iconic-good-grips-handles) shows how material properties and details invite a particular touch. Ask what physical effect creates the feeling.
+- [Design Heuristics research](https://www.designheuristics.com/wp-content/uploads/2014/06/Design-Heuristics-as-a-Tool-to-Improve-Innovation.pdf) tracked changes between sketches. Try transforming one idea before discarding it.
+- Emil’s get-creative separates fixed rules, alternative approaches and tunable values. Preserve that distinction. A generator is useful once the maker wants to refine a family of forms.
+
+**Candidate trial** — Keep the scene and practical task constant. Explore different ways to produce the desired feeling. Hide concept names and persuasive descriptions. Can the maker tell what changes in use and which quality to develop? This is a hypothesis. No manual trial has run.
+
 **Still open** — Conversation or visuals first, when to sketch, how many directions to show, how to converge, whether to end with a Concept Brief, and whether any later design stage needs its own skill. Do not turn proposals into requirements.
 
 ## What we are building
@@ -84,6 +95,8 @@ Ask one short, neutral question per turn. Follow the answer, look for concrete m
 The original Nova prompt paired with its actual playground, controlled cross-agent comparisons and an unfamiliar holdout would strengthen the evidence. Retrieve those when the relevant comparison starts. None is required to discuss Experiment 002.
 
 ## Recent changes
+
+- **2026-12-31 · 002** — Added design research and a proposed test of how each concept changes the experience. No skill changes.
 
 - **2026-12-31 · 002** — The maker clarified that standalone use can include rich context. The primary test now exercises creative interpretation. The sparse case tests clarification.
 
