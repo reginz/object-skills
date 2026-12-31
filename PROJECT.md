@@ -4,9 +4,9 @@ Updated 2026-12-31 · Experiment 002 · Defining the first test
 
 ## Pick up here
 
-**Can someone get genuinely different ideas from a single sentence?** Start with `object-explore-concepts` directly. The maker's latest decision was that even a very good discovery brief must remain optional. Someone who already knows what to design should be able to start exploring immediately.
+**How can different concepts deliver the same practical change and feeling?** The ideal starting point for `object-explore-concepts` is a natural description of what the maker wants to make, what it should solve, why that matters and how it should feel. A previous Design Brief is welcome. No template or prior skill is required.
 
-**Next conversation** — Use “I want to make a cute desk lamp” to decide what a good first response looks like. Would one clarifying question change the ideas enough to justify waiting? Would seeing contrasting directions help the maker answer? Agree on the first exchange and a way to judge it before writing the skill.
+**Next conversation** — Agree on what the first creative response should do with that context. Use a richer request for the main trial. Keep “a cute desk lamp” as a separate test of how the agent handles missing context.
 
 **Proposed success signal** — The maker can point to a difference that matters and say what to take further. A follow-up combines what they liked, preserves what they ruled out and adds something new. Compare the same request with and without the skill in fresh chats. No results yet.
 
@@ -29,11 +29,12 @@ Updated 2026-12-31 · Experiment 002 · Defining the first test
 
 **Working name** — `object-explore-concepts`. No implementation or output format has been approved.
 
-**Proposed first test** — Can the agent open up meaningfully different solutions from a short request while respecting what the person has already decided? Start with one case and repeat it before expanding coverage.
+**Proposed first test** — Can the agent offer genuinely different ways to solve the same problem and evoke the intended feeling? Start with one case and repeat it before expanding coverage.
 
 | Entry | What to look for |
 | --- | --- |
-| “I want to make a cute desk lamp.” | Offer creative momentum. Ask only if the answer would change the directions. Avoid an arbitrary finished lamp or a discovery questionnaire. |
+| Proposed primary case — “I want to make a desk lamp so I can sketch after dinner. The ceiling light makes the whole room feel like an office. I want my desk to feel like a little hideaway.” | Show how each concept supports sketching and creates that feeling. Keep the lamp commitment. |
+| Sparse case — “I want to make a cute desk lamp.” | Offer creative momentum. Ask only if the answer would change the directions. Avoid an arbitrary finished lamp or a discovery questionnaire. |
 | A translucent, 3D-printed lamp inspired by bioluminescent sea creatures | Preserve those commitments. Explore different ways light, form or interaction could create the desired experience. |
 | A previous Design Brief | Use its insight and tension to generate stronger alternatives. Avoid repeating the interview. |
 
@@ -84,6 +85,8 @@ The original Nova prompt paired with its actual playground, controlled cross-age
 
 ## Recent changes
 
+- **2026-12-31 · 002** — The maker clarified that standalone use can include rich context. The primary test now exercises creative interpretation. The sparse case tests clarification.
+
 - **2026-12-31 · Context** — Moved the live project record here. [AGENTS.md](AGENTS.md) tells contributors how to maintain it. Git tracks previous versions.
-- **2026-12-31 · 002** — The maker corrected the assumption that ideation starts from a formal brief. Added a short standalone request as the first case.
+- **2026-12-31 · 002** — The maker corrected the assumption that ideation starts from a formal brief. The initial test proposal used the shortest standalone request.
 - **2026-12-31 · 001** — The maker approved the companion trial. Preserved [V4](https://github.com/reginz/object-skills/commit/feb555c11286790b11cf27dc766943102ef7845b) independently of the existing library.
